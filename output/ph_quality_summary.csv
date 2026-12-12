@@ -1,0 +1,14 @@
+wine_type,quality,mean_ph,wine_count
+red,3,3.398,10
+red,4,3.382,53
+red,5,3.305,681
+red,6,3.318,638
+red,7,3.291,199
+red,8,3.267,18
+white,3,3.187,20
+white,4,3.183,163
+white,5,3.169,1457
+white,6,3.189,2198
+white,7,3.214,880
+white,8,3.219,175
+white,9,3.308,5
