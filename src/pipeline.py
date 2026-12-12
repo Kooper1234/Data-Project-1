@@ -8,6 +8,7 @@ the average pH and number of wines for each wine type and quality score.
 """
 
 import logging
+import time
 import sys
 import duckdb
 import pandas as pd
@@ -70,6 +71,7 @@ def load(summary, output_path):
 def main():
     """Run extract, transform, and load, and log how many rows were used."""
     logging.basicConfig(level=logging.INFO)
+    start = time.perf_counter()
     try:
         red, white = extract(RED_FILE, WHITE_FILE)
         rows_read = len(red) + len(white)
@@ -81,6 +83,7 @@ def main():
 
         load(summary, OUTPUT_FILE)
         logging.info("Wrote %d summary rows to %s", len(summary), OUTPUT_FILE)
+        logging.info("Finished in %.2f seconds", time.perf_counter() - start)
     except (OSError, pd.errors.ParserError, duckdb.Error) as error:
         logging.error("Pipeline failed: %s", error)
         sys.exit(1)
