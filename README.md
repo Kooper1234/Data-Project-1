@@ -23,4 +23,4 @@ docker run --rm --entrypoint python wine-ph-etl:1.0.0 tests/check_pipeline.py
 
 Output: `output/ph_quality_summary.csv` on the host (columns `wine_type, quality, mean_ph, wine_count`). An example of the expected result is in `expected/ph_quality_summary.csv`.
 
-Credits: Data from the UCI Machine Learning Repository.
+Credits: Data from the UCI Machine Learning Repository. Code is MIT licensed; wine data is CC BY 4.0 from UCI.
